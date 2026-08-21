@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#dcdcd6;font-family:'Manrope',system-ui,sans-serif}
+a{color:#c8f135;text-decoration:none}a:hover{color:#dcff6b}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 22px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:flex-start;scroll-margin-top:16px}
+.dv-olabel{width:100%}
+.dv-mob{width:390px;height:844px;overflow-y:auto;background:#060706;border:1px solid rgba(0,0,0,.15);border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.dv-mtag{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:5px;background:#0a0b09;border-bottom:1px solid rgba(255,255,255,.07);font:700 9px 'Manrope';letter-spacing:.18em;text-transform:uppercase;color:rgba(242,244,240,.35)}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.1);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+.dv-card{max-width:100%;background:#060706;border:1px solid rgba(0,0,0,.15);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}
+.dv-next{margin:24px 0 0;font:12px/1.6 system-ui,sans-serif;color:rgba(0,0,0,.5)}
+.sb::-webkit-scrollbar{height:8px;width:8px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#0a0b09"/><rect x="30" y="30" width="40" height="40" rx="20" fill="#c8f135"/><path d="M45 40 L58 50 L45 60 Z" fill="#0a0b06"/></svg>
+</template>
+
+<section class="dv-turn" id="t1" style="{{ turnStyle }}">
+<sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Universidade do Saber · Pronto Paguei — dark preto + verde-limão</span></div></sc-if>
+<div class="dv-opts">
+
+<!-- ============ 1a — PÁGINA PRINCIPAL · carrosséis por módulo ============ -->
+<div class="dv-opt" id="1a">
+<sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Página principal · carrosséis por módulo (estilo catálogo)</div></sc-if>
+<sc-if value="{{ showD1a }}" hint-placeholder-val="{{ true }}"><div class="dv-card" style="width:1360px">
+
+  <!-- navbar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 34px;border-bottom:1px solid rgba(255,255,255,.07);background:#0a0b09;position:sticky;top:0">
+    <div style="display:flex;align-items:center;gap:44px">
+      <div style="display:flex;flex-direction:column;line-height:1">
+        <span style="font:700 19px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Universidade<span style="color:#c8f135">.</span></span>
+        <span style="font:700 9px 'Manrope';letter-spacing:.24em;text-transform:uppercase;color:rgba(242,244,240,.42);margin-top:4px">Pronto Paguei</span>
+      </div>
+      <nav style="display:flex;gap:30px;font:600 14px 'Manrope'">
+        <a style="color:#c8f135">Início</a><a style="color:rgba(242,244,240,.6)">Meus cursos</a><a style="color:rgba(242,244,240,.6)">Explorar</a><a style="color:rgba(242,244,240,.6)">Trilhas</a>
+      </nav>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="display:flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:rgba(242,244,240,.5);font:500 13px 'Manrope';cursor:text" style-hover="border-color:rgba(255,255,255,.28)"><span style="width:6px;height:6px;border:1.5px solid rgba(242,244,240,.5);border-radius:50%;display:inline-block"></span>Buscar cursos</div>
+      <div style="width:38px;height:38px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 13px 'Manrope';cursor:pointer">MR</div>
+    </div>
+  </div>
+
+  <!-- continue banner -->
+  <div style="padding:34px 34px 8px">
+    <div style="display:flex;align-items:stretch;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(100deg,#101310,#0b0d0b)">
+      <div style="flex:1;padding:34px 38px;display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <span style="font:700 11px 'Manrope';letter-spacing:.2em;text-transform:uppercase;color:#c8f135">Continue de onde parou</span>
+        <div>
+          <div style="font:600 12px 'Manrope';color:rgba(242,244,240,.5);margin-bottom:6px">Vendas · Episódio 3 de 8</div>
+          <h2 style="margin:0;font:600 30px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Fundamentos de Vendas</h2>
+          <div style="font:500 15px 'Manrope';color:rgba(242,244,240,.62);margin-top:8px">Conhecendo o cliente Pronto Paguei</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;max-width:420px">
+          <div style="flex:1;height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div>
+          <span style="font:700 12px 'Manrope';color:#c8f135">45%</span>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:6px">
+          <div style="display:flex;align-items:center;gap:10px;padding:13px 26px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 14px 'Manrope';cursor:pointer" style-hover="background:#dcff6b;transform:translateY(-1px)"><span style="width:0;height:0;border-left:9px solid #0a0b06;border-top:6px solid transparent;border-bottom:6px solid transparent"></span>Continuar aula</div>
+          <div style="display:flex;align-items:center;padding:13px 24px;border:1px solid rgba(255,255,255,.16);color:#f2f4f0;border-radius:999px;font:600 14px 'Manrope';cursor:pointer" style-hover="border-color:#c8f135;color:#c8f135">Ver curso</div>
+        </div>
+      </div>
+      <div style="width:400px;background:#101310;position:relative"><sc-if value="{{ heroImg }}" hint-placeholder-val="{{ false }}"><img src="{{ heroImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if><div style="position:absolute;inset:0;background:linear-gradient(90deg,#0b0d0b,transparent 55%)"></div></div>
+    </div>
+  </div>
+
+  <!-- section heading -->
+  <div style="display:flex;align-items:baseline;justify-content:space-between;padding:30px 38px 4px">
+    <h3 style="margin:0;font:600 22px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Explorar por módulo</h3>
+    <span style="font:600 12px 'Manrope';color:rgba(242,244,240,.4)">6 módulos · 24 cursos</span>
+  </div>
+
+  <!-- module rows -->
+  <div style="padding:14px 0 40px">
+    <sc-for list="{{ modules }}" as="mod" hint-placeholder-count="3">
+      <div style="padding:22px 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 38px 16px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:8px;height:8px;background:#c8f135;border-radius:2px;display:inline-block"></span>
+            <h4 style="margin:0;font:600 18px 'Space Grotesk';color:#f2f4f0">{{ mod.name }}</h4>
+            <span style="font:600 12px 'Manrope';color:rgba(242,244,240,.4)">{{ mod.count }} cursos</span>
+          </div>
+          <a style="font:600 13px 'Manrope';color:rgba(242,244,240,.55)" style-hover="color:#c8f135">Ver tudo →</a>
+        </div>
+        <div class="sb" style="display:flex;gap:18px;overflow-x:auto;padding:6px 38px 14px">
+          <sc-for list="{{ mod.courses }}" as="c" hint-placeholder-count="4">
+            <div style="flex:none;width:258px;background:#0f120e;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease" style-hover="transform:translateY(-5px);border-color:rgba(200,241,53,.5);box-shadow:0 16px 34px rgba(0,0,0,.5)">
+              <div style="height:150px;background-image:repeating-linear-gradient(135deg,#141712,#141712 11px,#181c16 11px,#181c16 22px);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.28);font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.15em;text-transform:uppercase;position:relative">
+                <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+                <sc-if value="{{ c.hasTag }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:12px;left:12px;padding:5px 10px;background:rgba(6,7,6,.82);border:1px solid rgba(200,241,53,.35);color:#c8f135;border-radius:999px;font:700 9px 'Manrope';letter-spacing:.1em;text-transform:uppercase">{{ c.tag }}</span></sc-if>
+                <div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14)"><div style="{{ c.barStyle }}"></div></div>
+              </div>
+              <div style="padding:16px 16px 18px">
+                <div style="font:700 10px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135;margin-bottom:8px">{{ mod.name }}</div>
+                <div style="font:600 15px/1.3 'Space Grotesk';color:#f2f4f0;margin-bottom:12px;min-height:40px">{{ c.t }}</div>
+                <div style="display:flex;align-items:center;gap:8px;font:500 12px 'Manrope';color:rgba(242,244,240,.45)"><span>{{ c.l }} episódios</span><span style="width:3px;height:3px;background:rgba(242,244,240,.35);border-radius:50%;display:inline-block"></span><span>{{ c.d }}</span></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+</div></sc-if>
+
+<sc-if value="{{ showM1a }}" hint-placeholder-val="{{ true }}"><div class="dv-mob sb">
+  <div class="dv-mtag">mobile · 390</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#0a0b09;border-bottom:1px solid rgba(255,255,255,.07)">
+    <div style="display:flex;flex-direction:column;line-height:1"><span style="font:700 16px 'Space Grotesk';color:#f2f4f0">Universidade<span style="color:#c8f135">.</span></span><span style="font:700 8px 'Manrope';letter-spacing:.22em;text-transform:uppercase;color:rgba(242,244,240,.42);margin-top:3px">Pronto Paguei</span></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:34px;height:34px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border:1.5px solid rgba(242,244,240,.55);border-radius:50%"></span></span>
+      <div style="width:34px;height:34px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 12px 'Manrope'">MR</div>
+    </div>
+  </div>
+  <div class="sb" style="display:flex;gap:20px;padding:14px 18px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.07);font:700 13px 'Manrope'">
+    <span style="color:#c8f135;white-space:nowrap;border-bottom:2px solid #c8f135;padding-bottom:4px">Início</span>
+    <span style="color:rgba(242,244,240,.55);white-space:nowrap">Meus cursos</span>
+    <span style="color:rgba(242,244,240,.55);white-space:nowrap">Explorar</span>
+    <span style="color:rgba(242,244,240,.55);white-space:nowrap">Trilhas</span>
+  </div>
+
+  <div style="padding:18px">
+    <div style="border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#101310,#0b0d0b)">
+      <div style="height:150px;position:relative;background:#101310"><sc-if value="{{ heroImg }}" hint-placeholder-val="{{ false }}"><img src="{{ heroImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%"></sc-if><div style="position:absolute;inset:0;background:linear-gradient(0deg,#0b0d0b,rgba(11,13,11,.25) 70%)"></div></div>
+      <div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px">
+        <span style="font:700 10px 'Manrope';letter-spacing:.18em;text-transform:uppercase;color:#c8f135">Continue de onde parou</span>
+        <div>
+          <div style="font:600 11px 'Manrope';color:rgba(242,244,240,.5);margin-bottom:5px">Vendas · Ep. 3 de 8</div>
+          <div style="font:600 21px/1.15 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Fundamentos de Vendas</div>
+          <div style="font:500 13px 'Manrope';color:rgba(242,244,240,.6);margin-top:6px">Conhecendo o cliente Pronto Paguei</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:5px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div><span style="font:700 11px 'Manrope';color:#c8f135">45%</span></div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 14px 'Manrope';cursor:pointer"><span style="width:0;height:0;border-left:9px solid #0a0b06;border-top:6px solid transparent;border-bottom:6px solid transparent"></span>Continuar aula</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:baseline;justify-content:space-between;padding:6px 18px 0"><h3 style="margin:0;font:600 17px 'Space Grotesk';color:#f2f4f0">Explorar por módulo</h3><span style="font:600 11px 'Manrope';color:rgba(242,244,240,.4)">6 módulos</span></div>
+
+  <div style="padding:10px 0 30px">
+    <sc-for list="{{ modules }}" as="mod" hint-placeholder-count="3">
+      <div style="padding:14px 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 18px 12px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:7px;height:7px;background:#c8f135;border-radius:2px"></span><h4 style="margin:0;font:600 15px 'Space Grotesk';color:#f2f4f0">{{ mod.name }}</h4></div>
+          <span style="font:600 11px 'Manrope';color:rgba(242,244,240,.5)">Ver tudo →</span>
+        </div>
+        <div class="sb" style="display:flex;gap:12px;overflow-x:auto;padding:2px 18px 12px">
+          <sc-for list="{{ mod.courses }}" as="c" hint-placeholder-count="4">
+            <div style="flex:none;width:186px;background:#0f120e;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .18s ease,border-color .18s ease">
+              <div style="height:108px;position:relative;background:#141712">
+                <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+                <sc-if value="{{ c.hasTag }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:9px;left:9px;padding:4px 8px;background:rgba(6,7,6,.82);border:1px solid rgba(200,241,53,.35);color:#c8f135;border-radius:999px;font:700 8px 'Manrope';letter-spacing:.1em;text-transform:uppercase">{{ c.tag }}</span></sc-if>
+                <div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14)"><div style="{{ c.barStyle }}"></div></div>
+              </div>
+              <div style="padding:12px 13px 14px">
+                <div style="font:700 9px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135;margin-bottom:6px">{{ mod.name }}</div>
+                <div style="font:600 13px/1.3 'Space Grotesk';color:#f2f4f0;margin-bottom:9px;min-height:34px">{{ c.t }}</div>
+                <div style="display:flex;align-items:center;gap:6px;font:500 11px 'Manrope';color:rgba(242,244,240,.45)"><span>{{ c.l }} ep.</span><span style="width:3px;height:3px;background:rgba(242,244,240,.35);border-radius:50%"></span><span>{{ c.d }}</span></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div></sc-if>
+</div>
+
+<!-- ============ 1b — PÁGINA PRINCIPAL · grid com sidebar ============ -->
+<div class="dv-opt" id="1b">
+<sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Página principal · sidebar de módulos + grid filtrável</div></sc-if>
+<sc-if value="{{ showD1b }}" hint-placeholder-val="{{ true }}"><div class="dv-card" style="width:1360px">
+
+  <!-- navbar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 34px;border-bottom:1px solid rgba(255,255,255,.07);background:#0a0b09">
+    <div style="display:flex;align-items:center;gap:44px">
+      <div style="display:flex;flex-direction:column;line-height:1">
+        <span style="font:700 19px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Universidade<span style="color:#c8f135">.</span></span>
+        <span style="font:700 9px 'Manrope';letter-spacing:.24em;text-transform:uppercase;color:rgba(242,244,240,.42);margin-top:4px">Pronto Paguei</span>
+      </div>
+      <nav style="display:flex;gap:30px;font:600 14px 'Manrope'">
+        <a style="color:#c8f135">Início</a><a style="color:rgba(242,244,240,.6)">Meus cursos</a><a style="color:rgba(242,244,240,.6)">Explorar</a><a style="color:rgba(242,244,240,.6)">Trilhas</a>
+      </nav>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="display:flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:rgba(242,244,240,.5);font:500 13px 'Manrope'" style-hover="border-color:rgba(255,255,255,.28)"><span style="width:6px;height:6px;border:1.5px solid rgba(242,244,240,.5);border-radius:50%;display:inline-block"></span>Buscar cursos</div>
+      <div style="width:38px;height:38px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 13px 'Manrope'">MR</div>
+    </div>
+  </div>
+
+  <!-- compact continue strip -->
+  <div style="display:flex;align-items:center;gap:20px;margin:26px 34px 0;padding:16px 22px;border:1px solid rgba(200,241,53,.22);background:linear-gradient(100deg,rgba(200,241,53,.06),transparent);border-radius:12px">
+    <span style="font:700 10px 'Manrope';letter-spacing:.16em;text-transform:uppercase;color:#c8f135;flex:none">Continuar</span>
+    <div style="flex:1">
+      <div style="font:600 15px 'Space Grotesk';color:#f2f4f0">Fundamentos de Vendas · <span style="color:rgba(242,244,240,.55);font-family:'Manrope';font-weight:500">Ep. 3 · Conhecendo o cliente</span></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:8px;max-width:340px"><div style="flex:1;height:5px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div><span style="font:700 11px 'Manrope';color:#c8f135">45%</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;padding:11px 22px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 13px 'Manrope';cursor:pointer;flex:none" style-hover="background:#dcff6b"><span style="width:0;height:0;border-left:8px solid #0a0b06;border-top:5px solid transparent;border-bottom:5px solid transparent"></span>Retomar</div>
+  </div>
+
+  <div style="display:flex;gap:0;padding:26px 0 0">
+    <!-- sidebar -->
+    <aside style="width:250px;flex:none;padding:0 18px 40px 34px;border-right:1px solid rgba(255,255,255,.07)">
+      <div style="font:700 10px 'Manrope';letter-spacing:.16em;text-transform:uppercase;color:rgba(242,244,240,.4);margin:6px 0 14px">Módulos</div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ navModules }}" as="n" hint-placeholder-count="6">
+          <div style-hover="background:rgba(255,255,255,.05);color:#f2f4f0" style="{{ n.style }}">
+            <span style="font:600 14px 'Manrope'">{{ n.name }}</span>
+            <span style="font:600 11px 'Manrope';opacity:.55">{{ n.count }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="height:1px;background:rgba(255,255,255,.08);margin:22px 0"></div>
+      <div style="font:700 10px 'Manrope';letter-spacing:.16em;text-transform:uppercase;color:rgba(242,244,240,.4);margin:0 0 14px">Filtrar</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <label style="display:flex;align-items:center;gap:10px;font:500 13px 'Manrope';color:rgba(242,244,240,.7);cursor:pointer"><span style="width:16px;height:16px;border:1.5px solid #c8f135;border-radius:4px;background:#c8f135;display:flex;align-items:center;justify-content:center;color:#0a0b06;font:800 11px 'Manrope'">✓</span>Obrigatórios</label>
+        <label style="display:flex;align-items:center;gap:10px;font:500 13px 'Manrope';color:rgba(242,244,240,.7);cursor:pointer"><span style="width:16px;height:16px;border:1.5px solid rgba(255,255,255,.25);border-radius:4px;display:inline-block"></span>Não iniciados</label>
+        <label style="display:flex;align-items:center;gap:10px;font:500 13px 'Manrope';color:rgba(242,244,240,.7);cursor:pointer"><span style="width:16px;height:16px;border:1.5px solid rgba(255,255,255,.25);border-radius:4px;display:inline-block"></span>Em andamento</label>
+      </div>
+    </aside>
+
+    <!-- main grid -->
+    <div style="flex:1;padding:0 34px 42px 30px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <h3 style="margin:0;font:600 22px 'Space Grotesk';color:#f2f4f0">Todos os cursos</h3>
+        <div style="display:flex;gap:8px">
+          <span style="padding:7px 15px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 12px 'Manrope';cursor:pointer">Todos</span>
+          <span style="padding:7px 15px;border:1px solid rgba(255,255,255,.14);color:rgba(242,244,240,.6);border-radius:999px;font:600 12px 'Manrope';cursor:pointer" style-hover="border-color:#c8f135;color:#c8f135">Recentes</span>
+          <span style="padding:7px 15px;border:1px solid rgba(255,255,255,.14);color:rgba(242,244,240,.6);border-radius:999px;font:600 12px 'Manrope';cursor:pointer" style-hover="border-color:#c8f135;color:#c8f135">Populares</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        <sc-for list="{{ allCourses }}" as="c" hint-placeholder-count="9">
+          <div style="background:#0f120e;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease" style-hover="transform:translateY(-5px);border-color:rgba(200,241,53,.5);box-shadow:0 16px 34px rgba(0,0,0,.5)">
+            <div style="height:132px;background-image:repeating-linear-gradient(135deg,#141712,#141712 11px,#181c16 11px,#181c16 22px);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.28);font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.15em;text-transform:uppercase;position:relative">
+              <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+              <sc-if value="{{ c.hasTag }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:11px;left:11px;padding:5px 10px;background:rgba(6,7,6,.82);border:1px solid rgba(200,241,53,.35);color:#c8f135;border-radius:999px;font:700 9px 'Manrope';letter-spacing:.1em;text-transform:uppercase">{{ c.tag }}</span></sc-if>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14)"><div style="{{ c.barStyle }}"></div></div>
+            </div>
+            <div style="padding:15px 16px 17px">
+              <div style="font:700 10px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135;margin-bottom:7px">{{ c.mod }}</div>
+              <div style="font:600 15px/1.3 'Space Grotesk';color:#f2f4f0;margin-bottom:11px;min-height:40px">{{ c.t }}</div>
+              <div style="display:flex;align-items:center;gap:8px;font:500 12px 'Manrope';color:rgba(242,244,240,.45)"><span>{{ c.l }} episódios</span><span style="width:3px;height:3px;background:rgba(242,244,240,.35);border-radius:50%;display:inline-block"></span><span>{{ c.d }}</span></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+</div></sc-if>
+
+<sc-if value="{{ showM1b }}" hint-placeholder-val="{{ true }}"><div class="dv-mob sb">
+  <div class="dv-mtag">mobile · 390</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#0a0b09;border-bottom:1px solid rgba(255,255,255,.07)">
+    <div style="display:flex;flex-direction:column;line-height:1"><span style="font:700 16px 'Space Grotesk';color:#f2f4f0">Universidade<span style="color:#c8f135">.</span></span><span style="font:700 8px 'Manrope';letter-spacing:.22em;text-transform:uppercase;color:rgba(242,244,240,.42);margin-top:3px">Pronto Paguei</span></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:34px;height:34px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border:1.5px solid rgba(242,244,240,.55);border-radius:50%"></span></span>
+      <div style="width:34px;height:34px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 12px 'Manrope'">MR</div>
+    </div>
+  </div>
+
+  <div style="margin:16px 18px 0;padding:14px 16px;border:1px solid rgba(200,241,53,.22);background:linear-gradient(140deg,rgba(200,241,53,.07),transparent);border-radius:12px;display:flex;flex-direction:column;gap:11px">
+    <span style="font:700 9px 'Manrope';letter-spacing:.16em;text-transform:uppercase;color:#c8f135">Continuar</span>
+    <div style="font:600 14px/1.35 'Space Grotesk';color:#f2f4f0">Fundamentos de Vendas <span style="font:500 13px 'Manrope';color:rgba(242,244,240,.55)">· Ep. 3</span></div>
+    <div style="display:flex;align-items:center;gap:11px"><div style="flex:1;height:5px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div><span style="font:700 11px 'Manrope';color:#c8f135">45%</span><span style="display:flex;align-items:center;gap:7px;padding:9px 16px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 11px 'Manrope';cursor:pointer"><span style="width:0;height:0;border-left:7px solid #0a0b06;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent"></span>Retomar</span></div>
+  </div>
+
+  <div class="sb" style="display:flex;gap:8px;overflow-x:auto;padding:18px 18px 4px">
+    <sc-for list="{{ navModules }}" as="n" hint-placeholder-count="6">
+      <span style="{{ n.chipStyle }}">{{ n.name }} <span style="opacity:.5">{{ n.count }}</span></span>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px"><h3 style="margin:0;font:600 17px 'Space Grotesk';color:#f2f4f0">Todos os cursos</h3><span style="padding:6px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font:600 11px 'Manrope';color:rgba(242,244,240,.55)">Filtrar</span></div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;padding:0 18px 30px">
+    <sc-for list="{{ allCourses }}" as="c" hint-placeholder-count="9">
+      <div style="display:flex;gap:13px;background:#0f120e;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;cursor:pointer;transition:border-color .18s ease,transform .18s ease">
+        <div style="width:104px;height:78px;flex:none;border-radius:9px;overflow:hidden;position:relative;background:#141712">
+          <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14)"><div style="{{ c.barStyle }}"></div></div>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center">
+          <div style="font:700 9px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135">{{ c.mod }}</div>
+          <div style="font:600 14px/1.3 'Space Grotesk';color:#f2f4f0">{{ c.t }}</div>
+          <div style="display:flex;align-items:center;gap:6px;font:500 11px 'Manrope';color:rgba(242,244,240,.45)"><span>{{ c.l }} ep.</span><span style="width:3px;height:3px;background:rgba(242,244,240,.35);border-radius:50%"></span><span>{{ c.d }}</span></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div></sc-if>
+</div>
+
+<!-- ============ 1c — PÁGINA DO CURSO · cinematic hero ============ -->
+<div class="dv-opt" id="1c">
+<sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Página interna do curso · hero cinematográfico + player e abas</div></sc-if>
+<sc-if value="{{ showD1c }}" hint-placeholder-val="{{ true }}"><div class="dv-card" style="width:1360px">
+
+  <!-- navbar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 34px;border-bottom:1px solid rgba(255,255,255,.07);background:#0a0b09;position:relative;z-index:3">
+    <div style="display:flex;align-items:center;gap:44px">
+      <div style="display:flex;flex-direction:column;line-height:1">
+        <span style="font:700 19px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Universidade<span style="color:#c8f135">.</span></span>
+        <span style="font:700 9px 'Manrope';letter-spacing:.24em;text-transform:uppercase;color:rgba(242,244,240,.42);margin-top:4px">Pronto Paguei</span>
+      </div>
+      <nav style="display:flex;gap:30px;font:600 14px 'Manrope'">
+        <a style="color:rgba(242,244,240,.6)">Início</a><a style="color:#c8f135">Meus cursos</a><a style="color:rgba(242,244,240,.6)">Explorar</a><a style="color:rgba(242,244,240,.6)">Trilhas</a>
+      </nav>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="display:flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:rgba(242,244,240,.5);font:500 13px 'Manrope'" style-hover="border-color:rgba(255,255,255,.28)"><span style="width:6px;height:6px;border:1.5px solid rgba(242,244,240,.5);border-radius:50%;display:inline-block"></span>Buscar cursos</div>
+      <div style="width:38px;height:38px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 13px 'Manrope'">MR</div>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div style="position:relative;min-height:420px;background:#0b0d0b;display:flex;align-items:flex-end;overflow:hidden">
+    <sc-if value="{{ heroImg }}" hint-placeholder-val="{{ false }}"><img src="{{ heroImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%"></sc-if>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,#060706 0%,rgba(6,7,6,.92) 46%,rgba(6,7,6,.35) 100%)"></div>
+    <div style="position:relative;padding:46px 48px;max-width:640px;display:flex;flex-direction:column;gap:18px">
+      <div style="font:600 12px 'Manrope';color:rgba(242,244,240,.55)"><a style="color:rgba(242,244,240,.55)">Meus cursos</a> <span style="opacity:.5">/</span> <a style="color:rgba(242,244,240,.55)">Vendas</a></div>
+      <div style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 13px;background:rgba(200,241,53,.14);border:1px solid rgba(200,241,53,.3);border-radius:999px;font:700 10px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135">Módulo · Vendas</div>
+      <h1 style="margin:0;font:700 46px/1.02 'Space Grotesk';color:#f2f4f0;letter-spacing:-.02em">Fundamentos de Vendas</h1>
+      <p style="margin:0;font:500 16px/1.55 'Manrope';color:rgba(242,244,240,.68);max-width:520px">Aprenda a base do processo comercial da Pronto Paguei: como entender o cliente, conduzir uma abordagem consultiva e transformar conversas em negócios fechados.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span style="padding:8px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;font:600 12px 'Manrope';color:rgba(242,244,240,.75)">2h 15min</span>
+        <span style="padding:8px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;font:600 12px 'Manrope';color:rgba(242,244,240,.75)">8 episódios</span>
+        <span style="padding:8px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;font:600 12px 'Manrope';color:rgba(242,244,240,.75)">4 materiais</span>
+        <span style="padding:8px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;font:600 12px 'Manrope';color:rgba(242,244,240,.75)">Certificado ao final</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:4px">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 14px 'Manrope';cursor:pointer" style-hover="background:#dcff6b;transform:translateY(-1px)"><span style="width:0;height:0;border-left:9px solid #0a0b06;border-top:6px solid transparent;border-bottom:6px solid transparent"></span>Continuar · Ep. 3</div>
+        <div style="display:flex;align-items:center;gap:8px;padding:14px 24px;border:1px solid rgba(255,255,255,.16);color:#f2f4f0;border-radius:999px;font:600 14px 'Manrope';cursor:pointer" style-hover="border-color:#c8f135;color:#c8f135">Salvar curso</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+        <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;background:#1c1f18"><sc-if value="{{ videoImg }}" hint-placeholder-val="{{ false }}"><img src="{{ videoImg }}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 20%"></sc-if></div>
+        <div><div style="font:600 13px 'Manrope';color:#f2f4f0">Responsável · Bruno Cayres</div><div style="font:500 12px 'Manrope';color:rgba(242,244,240,.5)">Líder de Vendas · Pronto Paguei</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- body: player + sidebar -->
+  <div style="display:flex;gap:26px;padding:30px 34px 42px;align-items:flex-start">
+    <!-- player col -->
+    <div style="flex:1;min-width:0">
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0d0b;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{ videoImg }}" hint-placeholder-val="{{ false }}"><img src="{{ videoImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+        <div style="position:relative;width:74px;height:74px;border-radius:50%;background:#c8f135;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .18s ease,background .18s ease" style-hover="transform:scale(1.06);background:#dcff6b"><span style="width:0;height:0;border-left:22px solid #0a0b06;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:5px"></span></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(0deg,rgba(6,7,6,.85),transparent);display:flex;align-items:center;gap:14px">
+          <span style="width:0;height:0;border-left:12px solid #f2f4f0;border-top:7px solid transparent;border-bottom:7px solid transparent"></span>
+          <span style="font:600 12px 'Manrope';color:#f2f4f0">04:20</span>
+          <div style="flex:1;height:5px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden"><div style="width:28%;height:100%;background:#c8f135"></div></div>
+          <span style="font:600 12px 'Manrope';color:rgba(242,244,240,.6)">15:45</span>
+          <span style="font:600 12px 'Manrope';color:rgba(242,244,240,.7)">1x</span>
+          <span style="font:600 12px 'Manrope';color:rgba(242,244,240,.7)">HD</span>
+        </div>
+      </div>
+      <div style="padding:22px 4px 0">
+        <div style="font:700 11px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135;margin-bottom:8px">Episódio 3</div>
+        <h2 style="margin:0;font:600 25px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Conhecendo o cliente Pronto Paguei</h2>
+        <p style="margin:12px 0 0;font:500 15px/1.6 'Manrope';color:rgba(242,244,240,.62);max-width:640px">Neste episódio você entende o perfil do lojista que usa a Pronto Paguei, suas principais dores e como mapear necessidades antes de qualquer proposta. Usamos casos reais do dia a dia da operação.</p>
+      </div>
+    </div>
+
+    <!-- sidebar -->
+    <aside style="width:400px;flex:none;background:#0d0f0c;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden">
+      <div style="padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.07)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span style="font:600 13px 'Manrope';color:#f2f4f0">Seu progresso</span><span style="font:700 13px 'Manrope';color:#c8f135">45%</span></div>
+        <div style="height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div>
+        <div style="font:500 12px 'Manrope';color:rgba(242,244,240,.45);margin-top:10px">2 de 8 episódios concluídos</div>
+      </div>
+      <!-- tabs -->
+      <div style="display:flex;gap:4px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.07)">
+        <sc-for list="{{ tabs1c }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div>
+        </sc-for>
+      </div>
+      <!-- episodes -->
+      <sc-if value="{{ show1cEp }}" hint-placeholder-val="{{ true }}">
+        <div class="sb" style="max-height:520px;overflow-y:auto;padding:8px">
+          <sc-for list="{{ episodes }}" as="e" hint-placeholder-count="8">
+            <div style-hover="background:rgba(255,255,255,.05)" style="{{ e.rowStyle }}">
+              <div style="width:56px;height:40px;flex:none;border-radius:6px;background:#1a1e16;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">
+                <sc-if value="{{ e.thumb }}" hint-placeholder-val="{{ false }}"><img src="{{ e.thumb }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85"></sc-if>
+                <sc-if value="{{ e.watched }}" hint-placeholder-val="{{ true }}"><span style="width:18px;height:18px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';position:relative">✓</span></sc-if>
+                <sc-if value="{{ e.showPlay }}" hint-placeholder-val="{{ true }}"><span style="{{ e.playStyle }}"></span></sc-if>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;gap:7px"><span style="font:700 11px 'Manrope';color:rgba(242,244,240,.4)">{{ e.numStr }}</span><sc-if value="{{ e.current }}" hint-placeholder-val="{{ true }}"><span style="font:700 9px 'Manrope';letter-spacing:.1em;text-transform:uppercase;color:#c8f135">▶ agora</span></sc-if></div>
+                <div style="{{ e.titleStyle }}">{{ e.title }}</div>
+              </div>
+              <span style="font:500 11px 'Manrope';color:rgba(242,244,240,.4);flex:none">{{ e.dur }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <!-- materials -->
+      <sc-if value="{{ show1cMat }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:12px">
+          <sc-for list="{{ materials }}" as="m" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:13px;padding:13px;border-radius:10px;cursor:pointer;transition:background .15s" style-hover="background:rgba(255,255,255,.05)">
+              <div style="width:38px;height:38px;flex:none;border-radius:8px;background:rgba(200,241,53,.12);border:1px solid rgba(200,241,53,.25);display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';color:#c8f135">{{ m.type }}</div>
+              <div style="flex:1;min-width:0"><div style="font:600 13px 'Manrope';color:#f2f4f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</div><div style="font:500 11px 'Manrope';color:rgba(242,244,240,.42)">{{ m.size }}</div></div>
+              <span style="font:700 11px 'Manrope';color:#c8f135">Baixar</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <!-- faq -->
+      <sc-if value="{{ show1cFaq }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:10px 14px 16px">
+          <sc-for list="{{ faqs1c }}" as="f" hint-placeholder-count="4">
+            <div style="border-bottom:1px solid rgba(255,255,255,.07)">
+              <div onClick="{{ f.onToggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 4px;cursor:pointer">
+                <span style="font:600 14px/1.4 'Manrope';color:#f2f4f0">{{ f.q }}</span>
+                <span style="{{ f.iconStyle }}">+</span>
+              </div>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 4px;padding:0 0 16px;font:500 13px/1.6 'Manrope';color:rgba(242,244,240,.6)">{{ f.a }}</p></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </aside>
+  </div>
+
+</div></sc-if>
+
+<sc-if value="{{ showM1c }}" hint-placeholder-val="{{ true }}"><div class="dv-mob sb">
+  <div class="dv-mtag">mobile · 390</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#0a0b09;border-bottom:1px solid rgba(255,255,255,.07)">
+    <span style="font:700 13px 'Manrope';color:rgba(242,244,240,.6)">← Vendas</span>
+    <div style="width:34px;height:34px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 12px 'Manrope'">MR</div>
+  </div>
+
+  <div style="position:relative;height:300px;background:#0b0d0b;display:flex;align-items:flex-end;overflow:hidden">
+    <sc-if value="{{ heroImg }}" hint-placeholder-val="{{ false }}"><img src="{{ heroImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%"></sc-if>
+    <div style="position:absolute;inset:0;background:linear-gradient(0deg,#060706 8%,rgba(6,7,6,.75) 45%,rgba(6,7,6,.25))"></div>
+    <div style="position:relative;padding:20px 18px;display:flex;flex-direction:column;gap:11px">
+      <span style="align-self:flex-start;padding:5px 11px;background:rgba(200,241,53,.14);border:1px solid rgba(200,241,53,.3);border-radius:999px;font:700 9px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135">Módulo · Vendas</span>
+      <h1 style="margin:0;font:700 27px/1.06 'Space Grotesk';color:#f2f4f0;letter-spacing:-.02em">Fundamentos de Vendas</h1>
+      <div style="display:flex;align-items:center;gap:10px;font:500 12px 'Manrope';color:rgba(242,244,240,.6)"><span>8 episódios</span><span style="width:3px;height:3px;background:rgba(242,244,240,.4);border-radius:50%"></span><span>2h 15min</span><span style="width:3px;height:3px;background:rgba(242,244,240,.4);border-radius:50%"></span><span>Bruno Cayres</span></div>
+    </div>
+  </div>
+
+  <div style="padding:16px 18px 0;display:flex;flex-direction:column;gap:14px">
+    <p style="margin:0;font:500 14px/1.6 'Manrope';color:rgba(242,244,240,.65);text-wrap:pretty">Aprenda a base do processo comercial da Pronto Paguei: como entender o cliente, conduzir uma abordagem consultiva e transformar conversas em negócios fechados.</p>
+    <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div><span style="font:700 12px 'Manrope';color:#c8f135">45%</span></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 14px 'Manrope';cursor:pointer"><span style="width:0;height:0;border-left:9px solid #0a0b06;border-top:6px solid transparent;border-bottom:6px solid transparent"></span>Continuar · Ep. 3</div>
+  </div>
+
+  <div style="padding:20px 18px 0">
+    <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0d0b;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+      <sc-if value="{{ videoImg }}" hint-placeholder-val="{{ false }}"><img src="{{ videoImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+      <div style="position:relative;width:54px;height:54px;border-radius:50%;background:#c8f135;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;transition:transform .18s ease,background .18s ease"><span style="width:0;height:0;border-left:16px solid #0a0b06;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px"></span></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(0deg,rgba(6,7,6,.85),transparent);display:flex;align-items:center;gap:9px"><span style="font:600 10px 'Manrope';color:#f2f4f0">04:20</span><div style="flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden"><div style="width:28%;height:100%;background:#c8f135"></div></div><span style="font:600 10px 'Manrope';color:rgba(242,244,240,.6)">15:45</span></div>
+    </div>
+    <div style="padding:14px 0 0">
+      <div style="font:700 10px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135;margin-bottom:6px">Episódio 3</div>
+      <div style="font:600 18px/1.25 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Conhecendo o cliente Pronto Paguei</div>
+    </div>
+  </div>
+
+  <div style="display:flex;margin:18px 0 0;border-bottom:1px solid rgba(255,255,255,.08)">
+    <sc-for list="{{ tabs1cM }}" as="t" hint-placeholder-count="3">
+      <div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ show1cEp }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:10px 12px 30px">
+      <sc-for list="{{ episodes }}" as="e" hint-placeholder-count="8">
+        <div style="{{ e.rowStyle }}">
+          <div style="width:60px;height:44px;flex:none;border-radius:7px;background:#1a1e16;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+            <sc-if value="{{ e.thumb }}" hint-placeholder-val="{{ false }}"><img src="{{ e.thumb }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85"></sc-if>
+            <sc-if value="{{ e.watched }}" hint-placeholder-val="{{ true }}"><span style="width:18px;height:18px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';position:relative">✓</span></sc-if>
+            <sc-if value="{{ e.showPlay }}" hint-placeholder-val="{{ true }}"><span style="{{ e.playStyle }}"></span></sc-if>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:7px"><span style="font:700 10px 'Manrope';color:rgba(242,244,240,.4)">{{ e.numStr }}</span><sc-if value="{{ e.current }}" hint-placeholder-val="{{ true }}"><span style="font:700 8px 'Manrope';letter-spacing:.1em;text-transform:uppercase;color:#c8f135">▶ agora</span></sc-if></div>
+            <div style="{{ e.titleStyle }}">{{ e.title }}</div>
+          </div>
+          <span style="font:500 10px 'Manrope';color:rgba(242,244,240,.4);flex:none">{{ e.dur }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ show1cMat }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 30px;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ materials }}" as="m" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:12px;padding:13px;border:1px solid rgba(255,255,255,.08);border-radius:11px;cursor:pointer;transition:border-color .15s,background .15s">
+          <div style="width:36px;height:36px;flex:none;border-radius:8px;background:rgba(200,241,53,.12);border:1px solid rgba(200,241,53,.25);display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';color:#c8f135">{{ m.type }}</div>
+          <div style="flex:1;min-width:0"><div style="font:600 12px/1.35 'Manrope';color:#f2f4f0">{{ m.name }}</div><div style="font:500 11px 'Manrope';color:rgba(242,244,240,.45);margin-top:2px">{{ m.size }}</div></div>
+          <span style="font:700 11px 'Manrope';color:#c8f135;flex:none">Baixar</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ show1cFaq }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:8px 18px 30px">
+      <sc-for list="{{ faqs1c }}" as="f" hint-placeholder-count="4">
+        <div style="border-bottom:1px solid rgba(255,255,255,.07)">
+          <div onClick="{{ f.onToggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;cursor:pointer"><span style="font:600 13px/1.4 'Manrope';color:#f2f4f0">{{ f.q }}</span><span style="{{ f.iconStyle }}">+</span></div>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 2px;padding:0 0 15px;font:500 12px/1.6 'Manrope';color:rgba(242,244,240,.6)">{{ f.a }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div></sc-if>
+</div>
+
+<!-- ============ 1d — PÁGINA DO CURSO · reader com playlist fixa ============ -->
+<div class="dv-opt" id="1d">
+<sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Página interna do curso · playlist lateral fixa + conteúdo em abas</div></sc-if>
+<sc-if value="{{ showD1d }}" hint-placeholder-val="{{ true }}"><div class="dv-card" style="width:1360px">
+
+  <!-- navbar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 34px;border-bottom:1px solid rgba(255,255,255,.07);background:#0a0b09">
+    <div style="display:flex;align-items:center;gap:44px">
+      <div style="display:flex;flex-direction:column;line-height:1">
+        <span style="font:700 19px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Universidade<span style="color:#c8f135">.</span></span>
+        <span style="font:700 9px 'Manrope';letter-spacing:.24em;text-transform:uppercase;color:rgba(242,244,240,.42);margin-top:4px">Pronto Paguei</span>
+      </div>
+      <nav style="display:flex;gap:30px;font:600 14px 'Manrope'">
+        <a style="color:rgba(242,244,240,.6)">Início</a><a style="color:#c8f135">Meus cursos</a><a style="color:rgba(242,244,240,.6)">Explorar</a><a style="color:rgba(242,244,240,.6)">Trilhas</a>
+      </nav>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="display:flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:rgba(242,244,240,.5);font:500 13px 'Manrope'" style-hover="border-color:rgba(255,255,255,.28)"><span style="width:6px;height:6px;border:1.5px solid rgba(242,244,240,.5);border-radius:50%;display:inline-block"></span>Buscar cursos</div>
+      <div style="width:38px;height:38px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 13px 'Manrope'">MR</div>
+    </div>
+  </div>
+
+  <!-- compact header -->
+  <div style="padding:24px 34px 20px;border-bottom:1px solid rgba(255,255,255,.07)">
+    <div style="font:600 12px 'Manrope';color:rgba(242,244,240,.5);margin-bottom:10px"><a style="color:rgba(242,244,240,.5)">Meus cursos</a> <span style="opacity:.5">/</span> <a style="color:rgba(242,244,240,.5)">Vendas</a> <span style="opacity:.5">/</span> <span style="color:#c8f135">Fundamentos de Vendas</span></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div>
+        <h1 style="margin:0;font:700 32px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Fundamentos de Vendas</h1>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:10px;font:500 13px 'Manrope';color:rgba(242,244,240,.5)"><span>Vendas</span><span style="width:3px;height:3px;background:rgba(242,244,240,.4);border-radius:50%"></span><span>8 episódios · 2h 15min</span><span style="width:3px;height:3px;background:rgba(242,244,240,.4);border-radius:50%"></span><span>Bruno Cayres</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="display:flex;align-items:center;gap:11px"><div style="width:130px;height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div><span style="font:700 12px 'Manrope';color:#c8f135">45%</span></div>
+        <div style="display:flex;align-items:center;gap:9px;padding:11px 22px;background:#c8f135;color:#0a0b06;border-radius:999px;font:700 13px 'Manrope';cursor:pointer" style-hover="background:#dcff6b"><span style="width:0;height:0;border-left:8px solid #0a0b06;border-top:5px solid transparent;border-bottom:5px solid transparent"></span>Continuar</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:0;align-items:stretch">
+    <!-- playlist -->
+    <aside style="width:340px;flex:none;border-right:1px solid rgba(255,255,255,.07);background:#0a0b09">
+      <div style="padding:18px 20px 12px;font:700 11px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:rgba(242,244,240,.42)">Episódios · 8</div>
+      <div class="sb" style="max-height:640px;overflow-y:auto;padding:0 10px 14px">
+        <sc-for list="{{ episodes }}" as="e" hint-placeholder-count="8">
+          <div style-hover="background:rgba(255,255,255,.05)" style="{{ e.rowStyle }}">
+            <div style="width:52px;height:38px;flex:none;border-radius:6px;background:#1a1e16;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+              <sc-if value="{{ e.thumb }}" hint-placeholder-val="{{ false }}"><img src="{{ e.thumb }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85"></sc-if>
+              <sc-if value="{{ e.watched }}" hint-placeholder-val="{{ true }}"><span style="width:18px;height:18px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';position:relative">✓</span></sc-if>
+              <sc-if value="{{ e.showPlay }}" hint-placeholder-val="{{ true }}"><span style="{{ e.playStyle }}"></span></sc-if>
+            </div>
+            <div style="flex:1;min-width:0">
+              <span style="font:700 11px 'Manrope';color:rgba(242,244,240,.4)">{{ e.numStr }}</span>
+              <div style="{{ e.titleStyle }}">{{ e.title }}</div>
+            </div>
+            <span style="font:500 11px 'Manrope';color:rgba(242,244,240,.4);flex:none">{{ e.dur }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </aside>
+
+    <!-- main -->
+    <div style="flex:1;min-width:0;padding:26px 34px 44px">
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0d0b;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{ videoImg }}" hint-placeholder-val="{{ false }}"><img src="{{ videoImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+        <div style="position:relative;width:74px;height:74px;border-radius:50%;background:#c8f135;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .18s ease,background .18s ease" style-hover="transform:scale(1.06);background:#dcff6b"><span style="width:0;height:0;border-left:22px solid #0a0b06;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:5px"></span></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(0deg,rgba(6,7,6,.85),transparent);display:flex;align-items:center;gap:14px">
+          <span style="width:0;height:0;border-left:12px solid #f2f4f0;border-top:7px solid transparent;border-bottom:7px solid transparent"></span>
+          <span style="font:600 12px 'Manrope';color:#f2f4f0">04:20</span>
+          <div style="flex:1;height:5px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden"><div style="width:28%;height:100%;background:#c8f135"></div></div>
+          <span style="font:600 12px 'Manrope';color:rgba(242,244,240,.6)">15:45</span>
+          <span style="font:600 12px 'Manrope';color:rgba(242,244,240,.7)">1x</span>
+        </div>
+      </div>
+
+      <div style="padding:22px 0 0">
+        <div style="font:700 11px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135;margin-bottom:7px">Episódio 3 · Agora assistindo</div>
+        <h2 style="margin:0;font:600 25px 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Conhecendo o cliente Pronto Paguei</h2>
+      </div>
+
+      <!-- tabs -->
+      <div style="display:flex;gap:6px;margin-top:22px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <sc-for list="{{ tabs1d }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div>
+        </sc-for>
+      </div>
+
+      <!-- sobre -->
+      <sc-if value="{{ show1dSobre }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:24px 0">
+          <p style="margin:0;font:500 16px/1.7 'Manrope';color:rgba(242,244,240,.72);max-width:720px">Este curso apresenta a base do processo comercial da Pronto Paguei. Você aprende a identificar o perfil do lojista, conduzir uma abordagem consultiva, contornar objeções comuns e conduzir o fechamento com segurança.</p>
+          <h3 style="margin:28px 0 14px;font:600 16px 'Space Grotesk';color:#f2f4f0">O que você vai aprender</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px">
+            <sc-for list="{{ objectives }}" as="o" hint-placeholder-count="4">
+              <div style="display:flex;gap:11px;align-items:flex-start"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:rgba(200,241,53,.14);border:1px solid rgba(200,241,53,.3);color:#c8f135;display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';margin-top:2px">✓</span><span style="font:500 14px/1.5 'Manrope';color:rgba(242,244,240,.7)">{{ o }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- materiais -->
+      <sc-if value="{{ show1dMat }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:20px 0;max-width:720px">
+          <sc-for list="{{ materials }}" as="m" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:15px;padding:15px 16px;border:1px solid rgba(255,255,255,.08);border-radius:11px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s" style-hover="border-color:rgba(200,241,53,.4);background:rgba(200,241,53,.04)">
+              <div style="width:42px;height:42px;flex:none;border-radius:9px;background:rgba(200,241,53,.12);border:1px solid rgba(200,241,53,.25);display:flex;align-items:center;justify-content:center;font:800 11px 'Manrope';color:#c8f135">{{ m.type }}</div>
+              <div style="flex:1"><div style="font:600 14px 'Manrope';color:#f2f4f0">{{ m.name }}</div><div style="font:500 12px 'Manrope';color:rgba(242,244,240,.45)">{{ m.size }}</div></div>
+              <span style="display:flex;align-items:center;gap:7px;padding:9px 18px;border:1px solid rgba(200,241,53,.4);border-radius:999px;font:700 12px 'Manrope';color:#c8f135">Baixar</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- faq -->
+      <sc-if value="{{ show1dFaq }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:16px 0;max-width:720px">
+          <sc-for list="{{ faqs1d }}" as="f" hint-placeholder-count="4">
+            <div style="border:1px solid rgba(255,255,255,.08);border-radius:11px;margin-bottom:10px;overflow:hidden">
+              <div onClick="{{ f.onToggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;cursor:pointer" style-hover="background:rgba(255,255,255,.03)">
+                <span style="font:600 15px/1.4 'Manrope';color:#f2f4f0">{{ f.q }}</span>
+                <span style="{{ f.iconStyle }}">+</span>
+              </div>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 18px 18px;font:500 14px/1.65 'Manrope';color:rgba(242,244,240,.62)">{{ f.a }}</p></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+</div></sc-if>
+
+<sc-if value="{{ showM1d }}" hint-placeholder-val="{{ true }}"><div class="dv-mob sb">
+  <div class="dv-mtag">mobile · 390</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#0a0b09;border-bottom:1px solid rgba(255,255,255,.07)">
+    <span style="font:700 13px 'Manrope';color:rgba(242,244,240,.6)">← Meus cursos</span>
+    <div style="width:34px;height:34px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:700 12px 'Manrope'">MR</div>
+  </div>
+
+  <div style="padding:18px">
+    <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0d0b;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+      <sc-if value="{{ videoImg }}" hint-placeholder-val="{{ false }}"><img src="{{ videoImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+      <div style="position:relative;width:54px;height:54px;border-radius:50%;background:#c8f135;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;transition:transform .18s ease,background .18s ease"><span style="width:0;height:0;border-left:16px solid #0a0b06;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px"></span></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(0deg,rgba(6,7,6,.85),transparent);display:flex;align-items:center;gap:9px"><span style="font:600 10px 'Manrope';color:#f2f4f0">04:20</span><div style="flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden"><div style="width:28%;height:100%;background:#c8f135"></div></div><span style="font:600 10px 'Manrope';color:rgba(242,244,240,.6)">15:45</span></div>
+    </div>
+  </div>
+
+  <div style="padding:0 18px">
+    <div style="font:600 11px 'Manrope';color:rgba(242,244,240,.5);margin-bottom:8px"><span>Vendas</span> <span style="opacity:.5">/</span> <span style="color:#c8f135">Fundamentos de Vendas</span></div>
+    <div style="font:700 10px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:#c8f135;margin-bottom:6px">Episódio 3 · Agora assistindo</div>
+    <div style="font:600 19px/1.25 'Space Grotesk';color:#f2f4f0;letter-spacing:-.01em">Conhecendo o cliente Pronto Paguei</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:14px"><div style="flex:1;height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div style="width:45%;height:100%;background:#c8f135"></div></div><span style="font:700 12px 'Manrope';color:#c8f135">45%</span><span style="font:500 11px 'Manrope';color:rgba(242,244,240,.45)">2 de 8</span></div>
+  </div>
+
+  <div style="display:flex;margin:18px 0 0;border-bottom:1px solid rgba(255,255,255,.08)">
+    <sc-for list="{{ tabs1dM }}" as="t" hint-placeholder-count="3">
+      <div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ show1dSobre }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:18px 18px 24px">
+      <p style="margin:0;font:500 14px/1.65 'Manrope';color:rgba(242,244,240,.7);text-wrap:pretty">Este curso apresenta a base do processo comercial da Pronto Paguei. Você aprende a identificar o perfil do lojista, conduzir uma abordagem consultiva, contornar objeções comuns e conduzir o fechamento com segurança.</p>
+      <h3 style="margin:22px 0 12px;font:600 15px 'Space Grotesk';color:#f2f4f0">O que você vai aprender</h3>
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <sc-for list="{{ objectives }}" as="o" hint-placeholder-count="4">
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="width:19px;height:19px;flex:none;border-radius:50%;background:rgba(200,241,53,.14);border:1px solid rgba(200,241,53,.3);color:#c8f135;display:flex;align-items:center;justify-content:center;font:800 9px 'Manrope';margin-top:2px">✓</span><span style="font:500 13px/1.5 'Manrope';color:rgba(242,244,240,.7)">{{ o }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ show1dMat }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px 18px 24px;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ materials }}" as="m" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:12px;padding:13px;border:1px solid rgba(255,255,255,.08);border-radius:11px;cursor:pointer;transition:border-color .15s,background .15s">
+          <div style="width:36px;height:36px;flex:none;border-radius:8px;background:rgba(200,241,53,.12);border:1px solid rgba(200,241,53,.25);display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';color:#c8f135">{{ m.type }}</div>
+          <div style="flex:1;min-width:0"><div style="font:600 12px/1.35 'Manrope';color:#f2f4f0">{{ m.name }}</div><div style="font:500 11px 'Manrope';color:rgba(242,244,240,.45);margin-top:2px">{{ m.size }}</div></div>
+          <span style="font:700 11px 'Manrope';color:#c8f135;flex:none">Baixar</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ show1dFaq }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 24px;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ faqs1d }}" as="f" hint-placeholder-count="4">
+        <div style="border:1px solid rgba(255,255,255,.08);border-radius:11px;overflow:hidden">
+          <div onClick="{{ f.onToggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;cursor:pointer"><span style="font:600 13px/1.4 'Manrope';color:#f2f4f0">{{ f.q }}</span><span style="{{ f.iconStyle }}">+</span></div>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 15px 15px;font:500 12px/1.6 'Manrope';color:rgba(242,244,240,.62)">{{ f.a }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <div style="padding:6px 18px 10px;font:700 10px 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:rgba(242,244,240,.42);border-top:1px solid rgba(255,255,255,.07);margin-top:8px;padding-top:18px">Episódios · 8</div>
+  <div style="padding:0 12px 30px">
+    <sc-for list="{{ episodes }}" as="e" hint-placeholder-count="8">
+      <div style="{{ e.rowStyle }}">
+        <div style="width:60px;height:44px;flex:none;border-radius:7px;background:#1a1e16;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+          <sc-if value="{{ e.thumb }}" hint-placeholder-val="{{ false }}"><img src="{{ e.thumb }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85"></sc-if>
+          <sc-if value="{{ e.watched }}" hint-placeholder-val="{{ true }}"><span style="width:18px;height:18px;border-radius:50%;background:#c8f135;color:#0a0b06;display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';position:relative">✓</span></sc-if>
+          <sc-if value="{{ e.showPlay }}" hint-placeholder-val="{{ true }}"><span style="{{ e.playStyle }}"></span></sc-if>
+        </div>
+        <div style="flex:1;min-width:0">
+          <span style="font:700 10px 'Manrope';color:rgba(242,244,240,.4)">{{ e.numStr }}</span>
+          <div style="{{ e.titleStyle }}">{{ e.title }}</div>
+        </div>
+        <span style="font:500 10px 'Manrope';color:rgba(242,244,240,.4);flex:none">{{ e.dur }}</span>
+      </div>
+    </sc-for>
+  </div>
+</div></sc-if>
+</div>
+
+</div>
+<sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><p class="dv-next">Próximos passos: "gostei da <a class="dv-oid" href="#1a">1a</a>, aplique o mesmo hero da <a class="dv-oid" href="#1c">1c</a>" · "junte <a class="dv-oid" href="#1b">1b</a> e <a class="dv-oid" href="#1d">1d</a> num fluxo navegável" · "verde mais sóbrio" · "adicione página de trilha/certificado"</p></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab1c:'ep', faq1c:0, tab1d:'sobre', faq1d:0 };
+
+  mkTabs(active, key, defs, base){
+    return defs.map(d=>({
+      label:d.label, id:d.id,
+      onClick:()=>this.setState({[key]:d.id}),
+      style: Object.assign({}, base, d.id===active
+        ? {color:'#c8f135', borderBottom:'2px solid #c8f135'}
+        : {color:'rgba(242,244,240,.5)', borderBottom:'2px solid transparent'})
+    }));
+  }
+
+  mkFaqs(list, active, key){
+    return list.map((f,i)=>({
+      q:f.q, a:f.a, open:this.state[key]===i,
+      iconStyle: Object.assign({font:"600 19px 'Manrope'",color:'#c8f135',flex:'none',lineHeight:'1',display:'inline-block',transition:'transform .18s'}, this.state[key]===i?{transform:'rotate(45deg)'}:{}),
+      onToggle:()=>this.setState(s=>({[key]: s[key]===i?null:i}))
+    }));
+  }
+
+  view(){
+    try { return new URLSearchParams(window.location.search).get('v'); } catch(e){ return null; }
+  }
+
+  componentDidMount(){
+    const v = this.view();
+    if (!v) return;
+    document.body.style.background = '#060706';
+    document.title = 'Universidade do Saber · ' + v;
+  }
+
+  img(name){ return 'uploads/'+encodeURIComponent(name.normalize('NFD'))+'.png'; }
+
+  epList(){
+    const raw=[
+      {n:1,title:'Boas-vindas ao curso',dur:'04:12',watched:true},
+      {n:2,title:'O que é vender de verdade',dur:'12:30',watched:true},
+      {n:3,title:'Conhecendo o cliente Pronto Paguei',dur:'15:45',current:true},
+      {n:4,title:'Estrutura de uma abordagem consultiva',dur:'11:20'},
+      {n:5,title:'Contornando objeções comuns',dur:'18:05'},
+      {n:6,title:'Técnicas de fechamento',dur:'14:40'},
+      {n:7,title:'Pós-venda e relacionamento',dur:'09:55'},
+      {n:8,title:'Avaliação final do módulo',dur:'06:00'},
+    ];
+    const thumbs=['Thumbnail-1','Thumbnail-b','Thumbnail-6572db04','Thumbnail-b-1','Thumbnail-b-2','Thumbnail-b-3','Thumbnail-b-4','Thumbnail-b-5'].map(n=>this.img(n));
+    return raw.map((e,i)=>({
+      thumb: thumbs[i%thumbs.length],
+      showPlay: !e.watched,
+      playStyle: {width:0,height:0,position:'relative',borderLeft:'9px solid '+(e.current?'#c8f135':'rgba(255,255,255,.85)'),borderTop:'6px solid transparent',borderBottom:'6px solid transparent',marginLeft:'2px',filter:'drop-shadow(0 1px 3px rgba(0,0,0,.6))'},
+      numStr: String(e.n).padStart(2,'0'),
+      title:e.title, dur:e.dur, watched:!!e.watched, current:!!e.current,
+      rowStyle: Object.assign({display:'flex',gap:'12px',padding:'12px',borderRadius:'10px',cursor:'pointer',alignItems:'center',transition:'background .15s'}, e.current?{background:'rgba(200,241,53,.09)',boxShadow:'inset 3px 0 0 #c8f135'}:{}),
+      titleStyle: {font:"600 13px/1.3 'Manrope'", color:e.current?'#c8f135':'#f2f4f0', marginTop:'2px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis'}
+    }));
+  }
+
+  renderVals(){
+    const faqData=[
+      {q:'Preciso assistir na ordem?', a:'Recomendamos seguir a sequência dos episódios, mas você pode revisitar qualquer aula a qualquer momento pelo menu lateral.'},
+      {q:'Os materiais contam para o certificado?', a:'Sim. Ao concluir 100% dos episódios e baixar os materiais obrigatórios, o certificado é liberado automaticamente no seu perfil.'},
+      {q:'Consigo assistir pelo celular?', a:'Toda a Universidade do Saber é responsiva e funciona em qualquer dispositivo, inclusive offline pelo aplicativo.'},
+      {q:'Com quem falo em caso de dúvidas?', a:'Cada curso tem um responsável interno. Use o botão "Salvar curso" e o canal do time de Vendas para tirar dúvidas.'},
+    ];
+    const materials=[
+      {type:'PDF', name:'Apostila – Fundamentos de Vendas.pdf', size:'2,4 MB'},
+      {type:'PDF', name:'Slides do episódio 3.pdf', size:'5,1 MB'},
+      {type:'DOC', name:'Checklist de abordagem.docx', size:'320 KB'},
+      {type:'XLS', name:'Planilha de metas comerciais.xlsx', size:'88 KB'},
+    ];
+
+    const mods=[
+      {name:'Onboarding', count:6, courses:[
+        {t:'Bem-vindo à Pronto Paguei', l:5, d:'42min', p:100, tag:'Concluído', im:'bem-vindos'},
+        {t:'Nossa cultura em 30 dias', l:8, d:'1h 10min', p:60, tag:'', im:'Nossa cultura'},
+        {t:'Ferramentas do dia a dia', l:6, d:'55min', p:0, tag:'Obrigatório', im:'Ferramentas'},
+        {t:'Segurança da informação', l:4, d:'38min', p:0, tag:'', im:'seguranca'},
+        {t:'Benefícios e RH', l:3, d:'25min', p:0, tag:'', im:'beneficios'},
+      ]},
+      {name:'Vendas', count:5, courses:[
+        {t:'Fundamentos de Vendas', l:8, d:'2h 15min', p:45, tag:'Em andamento', im:'Fundamentos de Vendas'},
+        {t:'Argumentação e objeções', l:8, d:'1h 40min', p:0, tag:'Novo', im:'argumentacao-objecoes'},
+        {t:'CRM na prática', l:6, d:'1h 05min', p:0, tag:'', im:'crm-na-pratica'},
+        {t:'Fechamento de negócios', l:5, d:'50min', p:0, tag:'', im:'fechamento-negocios'},
+        {t:'Follow-up que converte', l:4, d:'35min', p:0, tag:'', im:'Follow-up que converte'},
+      ]},
+      {name:'Operações', count:4, courses:[
+        {t:'Processos internos', l:7, d:'1h 20min', p:20, tag:'', im:'Processos internos'},
+        {t:'Gestão de chamados', l:5, d:'48min', p:0, tag:'', im:'gestao-chamados'},
+        {t:'SLA e qualidade', l:4, d:'40min', p:0, tag:'Obrigatório', im:'SLA e qualidade'},
+        {t:'Rotina de operação diária', l:6, d:'1h', p:0, tag:'', im:'rotina-operacao'},
+      ]},
+      {name:'Cultura & Valores', count:3, courses:[
+        {t:'Nossos valores na prática', l:4, d:'35min', p:80, tag:'', im:'nossos-valores'},
+        {t:'Diversidade & inclusão', l:3, d:'28min', p:0, tag:'', im:'diversidade-inclusao'},
+        {t:'Comunicação não-violenta', l:5, d:'52min', p:0, tag:'Novo', im:'comunicacao-nao-violenta'},
+      ]},
+      {name:'Produto', count:3, courses:[
+        {t:'Conhecendo o produto', l:6, d:'1h', p:0, tag:'', im:'Conhecendo o produto'},
+        {t:'Novidades do trimestre', l:2, d:'18min', p:0, tag:'Novo', im:'Novidades do trimestre'},
+        {t:'Roadmap para times', l:3, d:'30min', p:0, tag:'', im:'Roadmap para times'},
+      ]},
+      {name:'Ferramentas & Sistemas', count:3, courses:[
+        {t:'Slack essencial', l:3, d:'22min', p:0, tag:'', im:'Slack essencial'},
+        {t:'Planilhas avançadas', l:6, d:'1h 15min', p:0, tag:'', im:'planilhas-avancadas'},
+        {t:'Sistema interno PP', l:5, d:'58min', p:0, tag:'Obrigatório', im:'Sistema interno PP'},
+      ]},
+    ];
+    const decorate = c => ({...c, img:this.img(c.im), hasTag:!!c.tag, barStyle:{width:(c.p||0)+'%',height:'100%',background:'#c8f135'}});
+    const modules = mods.map(m=>({...m, courses:m.courses.map(decorate)}));
+
+    const allCourses=[];
+    mods.forEach(m=>m.courses.forEach(c=>allCourses.push(decorate({...c, mod:m.name}))));
+    const grid = allCourses.slice(0,9);
+
+    const navBase={display:'flex',alignItems:'center',justifyContent:'space-between',padding:'11px 14px',borderRadius:'9px',cursor:'pointer',color:'rgba(242,244,240,.62)',transition:'background .15s,color .15s'};
+    const navModules = mods.map((m,i)=>({
+      name:m.name, count:m.count,
+      style: Object.assign({}, navBase, i===0 ? {background:'rgba(200,241,53,.1)',color:'#c8f135'} : {}),
+      chipStyle: Object.assign({flex:'none',whiteSpace:'nowrap',padding:'8px 14px',borderRadius:'999px',font:"600 12px 'Manrope'",cursor:'pointer'}, i===0
+        ? {background:'#c8f135',color:'#0a0b06'}
+        : {border:'1px solid rgba(255,255,255,.14)',color:'rgba(242,244,240,.6)'})
+    }));
+
+    const v = this.view();
+    const single = {};
+    ['1a','1b','1c','1d'].forEach(id=>{
+      single['showD'+id] = !v || v===id;
+      single['showM'+id] = !v || v===id+'-m';
+    });
+
+    return {
+      ...single,
+      showChrome: !v,
+      turnStyle: v ? {padding:'0',borderBottom:'none',display:'flex',justifyContent:/-m$/.test(v)?'center':'flex-start'} : {},
+      heroImg: this.img('Hero'), videoImg: this.img('Thumbnail-1'),
+      modules, allCourses:grid, navModules,
+      episodes: this.epList(), materials,
+      tabs1c: this.mkTabs(this.state.tab1c,'tab1c',[{id:'ep',label:'Episódios'},{id:'mat',label:'Materiais'},{id:'faq',label:'FAQ'}],{padding:'15px 14px',font:"700 13px 'Manrope'",cursor:'pointer',userSelect:'none'}),
+      show1cEp:this.state.tab1c==='ep', show1cMat:this.state.tab1c==='mat', show1cFaq:this.state.tab1c==='faq',
+      faqs1c: this.mkFaqs(faqData,this.state.faq1c,'faq1c'),
+      tabs1d: this.mkTabs(this.state.tab1d,'tab1d',[{id:'sobre',label:'Sobre o curso'},{id:'mat',label:'Materiais'},{id:'faq',label:'FAQ do episódio'}],{padding:'14px 4px',marginRight:'22px',font:"700 14px 'Manrope'",cursor:'pointer',userSelect:'none'}),
+      show1dSobre:this.state.tab1d==='sobre', show1dMat:this.state.tab1d==='mat', show1dFaq:this.state.tab1d==='faq',
+      faqs1d: this.mkFaqs(faqData,this.state.faq1d,'faq1d'),
+      tabs1cM: this.mkTabs(this.state.tab1c,'tab1c',[{id:'ep',label:'Episódios'},{id:'mat',label:'Materiais'},{id:'faq',label:'FAQ'}],{flex:'1',textAlign:'center',padding:'13px 6px',font:"700 12px 'Manrope'",cursor:'pointer',userSelect:'none'}),
+      tabs1dM: this.mkTabs(this.state.tab1d,'tab1d',[{id:'sobre',label:'Sobre'},{id:'mat',label:'Materiais'},{id:'faq',label:'FAQ'}],{flex:'1',textAlign:'center',padding:'13px 6px',font:"700 12px 'Manrope'",cursor:'pointer',userSelect:'none'}),
+      objectives:[
+        'Identificar o perfil e as dores do lojista',
+        'Conduzir uma abordagem consultiva',
+        'Contornar as objeções mais comuns',
+        'Estruturar um fechamento com segurança',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
